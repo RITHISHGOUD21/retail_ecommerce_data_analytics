@@ -1,0 +1,134 @@
+{
+  "rfm": {
+    "snapshot_date": "2011-12-10",
+    "registered_customers": 4334,
+    "segments": [
+      {
+        "Segment": "Champions",
+        "Customers": 774,
+        "AvgRecencyDays": 7.7,
+        "AvgFrequency": 11.4,
+        "AvgMonetary": 6166.75,
+        "TotalRevenue": 4773064.31,
+        "CustomerShare_Pct": 17.86,
+        "RevenueShare_Pct": 54.63
+      },
+      {
+        "Segment": "Loyal High-Value",
+        "Customers": 991,
+        "AvgRecencyDays": 64.73,
+        "AvgFrequency": 5.59,
+        "AvgMonetary": 2554.65,
+        "TotalRevenue": 2531658.28,
+        "CustomerShare_Pct": 22.87,
+        "RevenueShare_Pct": 28.98
+      },
+      {
+        "Segment": "Hibernating / Low",
+        "Customers": 1721,
+        "AvgRecencyDays": 166.73,
+        "AvgFrequency": 1.46,
+        "AvgMonetary": 501.4,
+        "TotalRevenue": 862905.94,
+        "CustomerShare_Pct": 39.71,
+        "RevenueShare_Pct": 9.88
+      },
+      {
+        "Segment": "Recent / Promising",
+        "Customers": 651,
+        "AvgRecencyDays": 24.93,
+        "AvgFrequency": 1.44,
+        "AvgMonetary": 750.16,
+        "TotalRevenue": 488353.09,
+        "CustomerShare_Pct": 15.02,
+        "RevenueShare_Pct": 5.59
+      },
+      {
+        "Segment": "At Risk (Win-Back)",
+        "Customers": 197,
+        "AvgRecencyDays": 144.71,
+        "AvgFrequency": 2.98,
+        "AvgMonetary": 412.42,
+        "TotalRevenue": 81246.02,
+        "CustomerShare_Pct": 4.55,
+        "RevenueShare_Pct": 0.93
+      }
+    ],
+    "top5_customers": [
+      {
+        "CustomerID": "14646",
+        "Country": "Netherlands",
+        "RecencyDays": 2,
+        "Frequency": 72,
+        "Monetary": 279138.02,
+        "Segment": "Champions"
+      },
+      {
+        "CustomerID": "18102",
+        "Country": "United Kingdom",
+        "RecencyDays": 1,
+        "Frequency": 60,
+        "Monetary": 259657.3,
+        "Segment": "Champions"
+      },
+      {
+        "CustomerID": "17450",
+        "Country": "United Kingdom",
+        "RecencyDays": 8,
+        "Frequency": 46,
+        "Monetary": 194390.79,
+        "Segment": "Champions"
+      },
+      {
+        "CustomerID": "16446",
+        "Country": "United Kingdom",
+        "RecencyDays": 1,
+        "Frequency": 2,
+        "Monetary": 168472.5,
+        "Segment": "Recent / Promising"
+      },
+      {
+        "CustomerID": "14911",
+        "Country": "EIRE",
+        "RecencyDays": 1,
+        "Frequency": 198,
+        "Monetary": 136161.83,
+        "Segment": "Champions"
+      }
+    ]
+  },
+  "forecasting": {
+    "total_full_weeks": 52,
+    "partial_week_excluded": "2011-12-05",
+    "train_weeks": 42,
+    "test_weeks": 10,
+    "train_period": "2010-11-29 to 2011-09-19",
+    "test_period": "2011-09-26 to 2011-11-28",
+    "model_metrics": [
+      {
+        "Model": "Holt Linear Trend",
+        "MAE_GBP": 35690.08,
+        "RMSE_GBP": 45954.3,
+        "MAPE_Pct": 11.79
+      },
+      {
+        "Model": "Naive (Last Train Week)",
+        "MAE_GBP": 55285.88,
+        "RMSE_GBP": 65964.36,
+        "MAPE_Pct": 22.05
+      },
+      {
+        "Model": "4-Week Moving Average",
+        "MAE_GBP": 69607.69,
+        "RMSE_GBP": 84434.33,
+        "MAPE_Pct": 21.91
+      },
+      {
+        "Model": "Simple Exponential Smoothing",
+        "MAE_GBP": 73485.34,
+        "RMSE_GBP": 88369.47,
+        "MAPE_Pct": 23.18
+      }
+    ]
+  }
+}

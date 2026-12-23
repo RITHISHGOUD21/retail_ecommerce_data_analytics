@@ -1,0 +1,51 @@
+{
+  "raw_rows": 541909,
+  "raw_cols": 8,
+  "raw_missing_description": 1454,
+  "raw_missing_customer_id": 135080,
+  "raw_exact_duplicates": 5268,
+  "waterfall": {
+    "01_raw_rows": 541909,
+    "02_after_exact_dedup": 536641,
+    "02_removed_exact_dups": 5268,
+    "03_removed_cancellations_C": 9251,
+    "03_removed_adjustments_A": 3,
+    "04_removed_quantity_le_0": 1336,
+    "05_removed_unitprice_le_0": 1174,
+    "06_removed_admin_stockcodes": 2309,
+    "06_excluded_admin_revenue_gbp": 383143.61,
+    "07_removed_missing_or_noise_desc": 0,
+    "08_final_cleaned_rows_all": 522568,
+    "09_final_cleaned_rows_registered_customers": 391150,
+    "cancelled_rows_saved": 9251,
+    "cancelled_gross_value_gbp": -893979.73
+  },
+  "kpis_all_valid_sales": {
+    "total_rows": 522568,
+    "total_cols": 22,
+    "total_revenue_gbp": 10247905.13,
+    "total_orders": 19773,
+    "total_units_sold": 5561417,
+    "average_order_value_gbp": 518.28,
+    "unique_products_stockcode": 3912,
+    "unique_countries": 38,
+    "guest_rows": 131418,
+    "guest_revenue_gbp": 1510677.49
+  },
+  "kpis_registered_customers": {
+    "total_rows": 391150,
+    "total_revenue_gbp": 8737227.64,
+    "total_orders": 18402,
+    "unique_customers": 4334,
+    "average_order_value_gbp": 474.8,
+    "total_units_sold": 5141784
+  },
+  "iqr_outlier_stats": {
+    "q1_gbp": 3.9,
+    "q3_gbp": 17.7,
+    "iqr_gbp": 13.8,
+    "upper_fence_gbp": 38.4,
+    "outlier_row_count": 41124,
+    "outlier_pct": 7.87
+  }
+}

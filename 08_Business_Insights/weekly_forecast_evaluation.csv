@@ -1,0 +1,5 @@
+Model,MAE_GBP,RMSE_GBP,MAPE_Pct
+Holt Linear Trend,35690.08,45954.3,11.79
+Naive (Last Train Week),55285.88,65964.36,22.05
+4-Week Moving Average,69607.69,84434.33,21.91
+Simple Exponential Smoothing,73485.34,88369.47,23.18

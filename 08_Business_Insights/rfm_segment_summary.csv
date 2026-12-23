@@ -1,0 +1,6 @@
+Segment,Customers,AvgRecencyDays,AvgFrequency,AvgMonetary,TotalRevenue,CustomerShare_Pct,RevenueShare_Pct
+Champions,774,7.7,11.4,6166.75,4773064.31,17.86,54.63
+Loyal High-Value,991,64.73,5.59,2554.65,2531658.28,22.87,28.98
+Hibernating / Low,1721,166.73,1.46,501.4,862905.94,39.71,9.88
+Recent / Promising,651,24.93,1.44,750.16,488353.09,15.02,5.59
+At Risk (Win-Back),197,144.71,2.98,412.42,81246.02,4.55,0.93

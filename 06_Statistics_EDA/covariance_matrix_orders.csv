@@ -1,0 +1,5 @@
+,OrderRevenue,TotalUnits,ItemLines,AvgItemPrice
+OrderRevenue,3112274.45,1508771.35,19802.48,1251.94
+TotalUnits,1508771.35,919271.11,6846.56,-226.81
+ItemLines,19802.48,6846.56,2241.2,-7.63
+AvgItemPrice,1251.94,-226.81,-7.63,77.76

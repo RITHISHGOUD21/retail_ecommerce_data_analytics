@@ -1,0 +1,28 @@
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+venv/
+.venv/
+env/
+
+# OS & Editor temporary files
+.DS_Store
+Thumbs.db
+~$*.xlsx
+~$*.docx
+.vscode/
+
+# Environment variables & credentials (never commit secrets)
+.env
+*.pem
+*.key
+
+# Large raw/processed data binaries (>20MB) — reproducible via included scripts & download guide
+01_Dataset/raw/*.xlsx
+01_Dataset/raw/*.zip
+01_Dataset/processed/*.csv
+05_SQL_Analysis/*.db
+05_SQL_Analysis/*.sqlite
+07_PowerBI_Dashboard/powerbi_star_schema/*.csv

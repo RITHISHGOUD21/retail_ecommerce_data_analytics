@@ -1,0 +1,124 @@
+// ============================================================================
+// Module 11: Power BI DAX Measures & Calculated Columns Library
+// Create a dedicated "_Measures" table in Power BI Desktop and organize into folders.
+// ============================================================================
+
+// --- 1. Core KPI Measures ---
+Total Revenue = SUM(Fact_Sales[TotalRevenue])
+
+Total Orders = DISTINCTCOUNT(Fact_Sales[InvoiceNo])
+
+Total Units Sold = SUM(Fact_Sales[Quantity])
+
+Total Line Items = COUNTROWS(Fact_Sales)
+
+Average Order Value (AOV) =
+DIVIDE([Total Revenue], [Total Orders], 0)
+
+Avg Units per Order =
+DIVIDE([Total Units Sold], [Total Orders], 0)
+
+Avg Basket Lines =
+DIVIDE([Total Line Items], [Total Orders], 0)
+
+// --- 2. Customer & Retention Measures ---
+Active Registered Customers =
+CALCULATE(
+    DISTINCTCOUNT(Fact_Sales[CustomerID]),
+    Dim_Customer[IsRegisteredCustomer] = 1
+)
+
+Registered Customer Revenue =
+CALCULATE(
+    [Total Revenue],
+    Dim_Customer[IsRegisteredCustomer] = 1
+)
+
+Guest Checkout Revenue =
+CALCULATE(
+    [Total Revenue],
+    Dim_Customer[IsRegisteredCustomer] = 0
+)
+
+Repeat Buyer Customers =
+CALCULATE(
+    COUNTROWS(Dim_Customer),
+    Dim_Customer[IsRegisteredCustomer] = 1,
+    Dim_Customer[Frequency] > 1
+)
+
+Repeat Customer Rate % =
+DIVIDE(
+    [Repeat Buyer Customers],
+    CALCULATE(COUNTROWS(Dim_Customer), Dim_Customer[IsRegisteredCustomer] = 1),
+    0
+)
+
+Champions Revenue Share % =
+DIVIDE(
+    CALCULATE([Total Revenue], Dim_Customer[Segment] = "Champions"),
+    [Registered Customer Revenue],
+    0
+)
+
+// --- 3. Time Intelligence & Growth Measures ---
+Previous Month Revenue =
+CALCULATE(
+    [Total Revenue],
+    PREVIOUSMONTH(Dim_Date[DateKey])
+)
+
+MoM Revenue Growth % =
+VAR CurrentRev = [Total Revenue]
+VAR PrevRev = [Previous Month Revenue]
+VAR IsPartial = MAX(Dim_Date[IsPartialMonth])
+RETURN
+IF(
+    IsPartial = 1 || ISBLANK(PrevRev) || PrevRev = 0,
+    BLANK(),
+    DIVIDE(CurrentRev - PrevRev, PrevRev)
+)
+
+Cumulative Revenue =
+CALCULATE(
+    [Total Revenue],
+    FILTER(
+        ALLSELECTED(Dim_Date[DateKey]),
+        Dim_Date[DateKey] <= MAX(Dim_Date[DateKey])
+    )
+)
+
+// --- 4. Product & Market Share Measures ---
+% of Total Revenue =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL(Fact_Sales)),
+    0
+)
+
+UK Revenue Share % =
+DIVIDE(
+    CALCULATE([Total Revenue], Fact_Sales[Country] = "United Kingdom"),
+    [Total Revenue],
+    0
+)
+
+International Revenue =
+CALCULATE(
+    [Total Revenue],
+    Fact_Sales[Country] <> "United Kingdom"
+)
+
+Bulk Outlier Revenue Share % =
+DIVIDE(
+    CALCULATE([Total Revenue], Fact_Sales[IsRevenueOutlier_IQR] = 1),
+    [Total Revenue],
+    0
+)
+
+// --- 5. Example Calculated Column on Fact_Sales (justified for row-level bucketing) ---
+// Add as Calculated Column in Fact_Sales:
+// LineValueBucket =
+// IF(Fact_Sales[TotalRevenue] >= 100, "High Value Line (>=£100)",
+//     IF(Fact_Sales[TotalRevenue] >= 20, "Standard (£20-£99)", "Small (<£20)")
+// )
